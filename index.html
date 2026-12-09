@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dota 2 • Квиз по событиям 2026</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif}
+body{margin:0;min-height:100vh;padding:clamp(16px,5vw,64px) 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 12% 0%,#6c2a22 0,transparent 58%),radial-gradient(ellipse at 100% 100%,#581b19 0,transparent 55%),#170f11;color:#f5f8ff}
+main{width:min(100%,720px);padding:clamp(20px,6vw,48px);background:#261b1c;border:1px solid #946352;border-radius:26px;box-shadow:0 20px 70px #0005}
+.eyebrow{margin:0 0 8px;color:#ffb790;font-size:.88rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+h1,h2,p{margin:0 0 16px}h1{font-size:clamp(2rem,7vw,3.3rem);line-height:1.04;letter-spacing:-.03em}
+h2{font-size:clamp(1.3rem,4vw,1.8rem);line-height:1.2}
+.help{color:#e5cbc3;margin-bottom:12px}
+form{margin:22px 0 26px}.inputrow{display:flex;gap:8px;align-items:stretch}
+label{display:block;font-weight:700;margin-bottom:5px}
+input,button{font:inherit;border:1px solid #95685a;border-radius:12px;min-height:46px;padding:10px 14px}
+input{width:100%;min-width:0;background:#201719;color:#fff}
+button{color:#fff;background:#50332d;font-weight:700;cursor:pointer}
+button.primary{background:#a83925;border-color:#ee9470}
+button:focus-visible,input:focus-visible{outline:3px solid #fcadff;outline-offset:3px}
+button:disabled{cursor:default}
+.answer{display:block;width:100%;text-align:left;margin:8px 0}.right{background:#15523f;border-color:#8bf0cb}.wrong{background:#653451;border-color:#ffb1d3}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{text-align:left;padding:9px 5px;border-bottom:1px solid #664440;overflow-wrap:anywhere}th:first-child{width:16%}th:last-child{width:30%}
+#notice{color:#ffd3f3;margin-top:8px}#feedback:not(:empty){margin-top:16px}#result-score{font-size:1.35rem}
+@media(max-width:440px){.inputrow{display:grid}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">Dota 2 • итоги года</p><h1>Dota 2: события 2026</h1></header>
+<section id="registration" aria-labelledby="registration-title">
+<h2 id="registration-title">Регистрация</h2>
+<p class="help">10 вопросов о событиях в игре, The International и обновлениях по 9 декабря. Баллы сохраняются в этом браузере.</p>
+<form id="name-form" autocomplete="off">
+<label for="player-name">Имя участника</label>
+<div class="inputrow"><input id="player-name" name="player-name" maxlength="60" required placeholder="Например, Саша"><button id="start" type="submit" class="primary">Начать квиз</button></div>
+<p id="notice" role="status" hidden></p>
+</form>
+<h2>Участники</h2><table><thead><tr><th scope="col">№</th><th scope="col">Имя</th><th scope="col">Баллы</th></tr></thead><tbody id="players"></tbody></table>
+</section>
+<section id="game" aria-labelledby="question" hidden>
+<p id="progress" class="eyebrow"></p>
+<h2 id="question" tabindex="-1"></h2>
+<div id="options"></div>
+<p id="feedback" aria-live="polite"></p><p id="source-row" hidden><a id="source-link" style="color:#ffb790" target="_blank" rel="noopener noreferrer">Источник: Dota 2</a></p>
+<button id="next" type="button" class="primary" hidden>Следующий вопрос</button>
+</section>
+<section id="result" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1">Квиз пройден!</h2><p id="result-score"></p>
+<button id="back" class="primary" type="button">К списку участников</button>
+</section>
+</main>
+<script>
+"use strict";
+const rounds = [{"question":"Кто выиграл The International 2026?","choices":["Team Falcons","Team Spirit","Team Liquid","Xtreme Gaming"],"correct":1,"note":"Team Spirit забрала Aegis of Champions.","source":"https://www.dota2.com/newsentry/680759856779493378"},{"question":"В каком городе прошёл The International 2026?","choices":["Шанхай","Сингапур","Копенгаген","Гамбург"],"correct":0,"note":"Турнир вернулся в Китай и прошёл в Шанхае.","source":"https://www.dota2.com/newsentry/680759856779493378"},{"question":"Сколько карт сыграли в гранд-финале TI 2026?","choices":["Две","Три","Четыре","Пять"],"correct":3,"note":"Для определения чемпиона понадобились все пять карт.","source":"https://www.dota2.com/newsentry/680759856779493378"},{"question":"Под каким названием в декабре вернулся Dark Carnival?","choices":["Midnight Parade","Carnival of Ash","Cosmic Chaos","Fortune’s End"],"correct":2,"note":"Valve объявила о возвращении 3 декабря.","source":"https://www.dota2.com/news"},{"question":"Кого нужно победить в Midway of Madness, чтобы получить половину переброса Candyworks по обновлению от 7 декабря?","choices":["Roshan","Cogliacci","Ringmaster","Tormentor"],"correct":1,"note":"Обновление привязало эту награду к победе над Cogliacci.","source":"https://www.dota2.com/news/updates/20604/"},{"question":"Сколько Scrap-билетов можно было обменять на билет выбранного героя после обновления Dark Carnival от 1 июля?","choices":["Четыре","Пять","Шесть","Восемь"],"correct":2,"note":"Шесть Scrap-билетов обменивались на один билет героя на выбор.","source":"https://www.dota2.com/news/updates/16749/"},{"question":"Какому герою досталась аркана Maw of the Megalodon?","choices":["Slardar","Kunkka","Slark","Tidehunter"],"correct":3,"note":"Valve представила аркану для Tidehunter в октябре.","source":"https://www.dota2.com/newsentry/681888927386174386"},{"question":"Как называлась октябрьская сокровищница с арканой для Tidehunter?","choices":["Trove of Terror","Treasure of the Crimson Witness","Immortal Treasure III","Collector’s Cache"],"correct":0,"note":"Аркану показали в анонсе Inside the Trove of Terror.","source":"https://www.dota2.com/newsentry/681888927386174386"},{"question":"Что Valve выпустила вместе с Summer Scrub 30 июля?","choices":["Патч 7.42a","Патч 7.41b","Патч 7.41e","Патч 7.40"],"correct":2,"note":"Summer Scrub и 7.41e вышли в один день.","source":"https://www.dota2.com/newsentry/678505520073540065"},{"question":"Какие двое из состава Team Spirit после TI 2026 стали трёхкратными чемпионами TI?","choices":["Yatoro и Larl","Larl и rue","Collapse и not_me","Yatoro и Collapse"],"correct":3,"note":"Для Yatoro и Collapse это была третья победа на TI.","source":"https://www.dota2.com/newsentry/680759856779493378"}];
+const storageKey = "dota2-events-2026-v1";
+const $ = id => document.getElementById(id);
+function loadPlayers() {
+  try {
+    const saved=JSON.parse(localStorage.getItem(storageKey)||"[]");
+    return Array.isArray(saved) ? saved.filter(p=>p&&typeof p.name=== "string"&&p.name.trim()) : [];
+  } catch {return [];}
+}
+const players = loadPlayers();
+let index=0, score=0, active=null, answered=false;
+function savePlayers(){try{localStorage.setItem(storageKey,JSON.stringify(players));}catch{/* File preview or private browsing may block storage. */}}
+function show(which){for(const id of ["registration","game","result"]) $(id).hidden=id!==which;}
+function renderPlayers(){
+  const target=$("players"); target.replaceChildren();
+  if(!players.length){const row=target.insertRow();const td=row.insertCell();td.colSpan=3;td.textContent="Пока никто не зарегистрировался";return;}
+  players.forEach((p,i)=>{
+    const row=target.insertRow();row.insertCell().textContent=i+1;row.insertCell().textContent=p.name;
+    row.insertCell().textContent=Number.isInteger(p.score)?p.score+" из "+p.total:"Не завершён";
+  });
+}
+function renderQuestion() {
+  const part=rounds[index]; answered=false;
+  $("progress").textContent="Вопрос "+(index+1)+" из "+rounds.length;
+  $("question").textContent=part.question;
+  $("feedback").textContent=""; $("source-row").hidden=true;
+  $("next").hidden=true;
+  $("next").textContent=index===rounds.length-1?"Посмотреть результат":"Следующий вопрос";
+  const options=$("options"); options.replaceChildren();
+  part.choices.forEach((choice,k)=>{
+    const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=choice;
+    b.addEventListener("click",()=>{
+      if(answered||!active)return;answered=true;
+      const correct=k===part.correct;if(correct)score++;
+      [...options.children].forEach((el,j)=>{
+        el.disabled=true;if(j===part.correct)el.classList.add("right");else if(j===k)el.classList.add("wrong");
+      });
+      const lead=correct?"Верно!":"Правильный ответ: "+part.choices[part.correct]+".";
+      $("feedback").textContent=lead+(part.note?" "+part.note:"");
+      if(part.source){$("source-link").href=part.source;$("source-row").hidden=false;}
+      $("next").hidden=false;$("next").focus();
+    });
+    options.append(b);
+  });
+  $("question").focus();
+}
+$("name-form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const input=$("player-name"), name=input.value.trim().replace(/\s+/g," "), notice=$("notice");
+  if(!name){notice.textContent="Введи имя участника.";notice.hidden=false;input.focus();return;}
+  if(!rounds.length){notice.textContent="Вопросы ещё не добавлены.";notice.hidden=false;return;}
+  notice.hidden=true; active={name,score:null,total:rounds.length}; players.push(active);savePlayers();index=0;score=0;
+  renderPlayers();show("game");renderQuestion();
+});
+$("next").addEventListener("click",()=>{
+  if(!answered||!active)return;
+  if(index+1<rounds.length){index++;renderQuestion();return;}
+  active.score=score;savePlayers(); $("result-score").textContent=active.name+": "+score+" из "+rounds.length;
+  active=null;renderPlayers();show("result");$("result-title").focus();
+});
+$("back").addEventListener("click",()=>{
+  $("name-form").reset();show("registration");$("player-name").focus();
+});
+renderPlayers();
+</script>
+</body></html>
